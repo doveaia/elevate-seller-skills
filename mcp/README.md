@@ -8,7 +8,7 @@ Claude Code users who install the `elevate-seller` plugin do not need this folde
 
 ## 1. Set `ELEVATE_SELLER_API_KEY`
 
-Create the key in Elevate Seller under **Settings › API keys**. Choose **Read and write** if the agent should record its opinions; a read-only key lets it read data only.
+Create the key in Elevate Seller under **Settings › API keys**. Choose **Read and write** if the agent should record its opinions, follow suppliers or put lines in your Qogita cart; a read-only key lets it read data only. No key lets an agent order, pay, connect or disconnect the Qogita account.
 
 - **macOS / Linux**: add this line to your shell profile (`~/.zshrc`, `~/.bashrc`, …), then open a new terminal:
 
@@ -49,7 +49,7 @@ Desktop apps started from the Dock, the Finder or a launcher on macOS do not rea
 | Gemini CLI | `gemini mcp list` |
 | VS Code, Cursor, Windsurf | the MCP panel of the app |
 
-With a valid key the server lists its tools (twelve at the time of writing). Without the variable, or with a wrong key, the server answers `401` and the agent reports the server as failed or disconnected.
+With a valid key the server lists its tools (twenty-four at the time of writing). Without the variable, or with a wrong key, the server answers `401` and the agent reports the server as failed or disconnected.
 
 ## Notes per agent
 
@@ -79,7 +79,7 @@ Chaque fichier de ce dossier déclare le serveur sous le nom `elevate-seller` et
 
 Avec Claude Code, le plugin `elevate-seller` connecte déjà le serveur et demande la clé à l'activation : ce dossier est inutile.
 
-Définir la variable (clé créée dans Elevate Seller, **Paramètres › Clés API** ; « Lecture et écriture » pour que l'agent dépose ses avis) :
+Définir la variable (clé créée dans Elevate Seller, **Paramètres › Clés API** ; « Lecture et écriture » pour que l'agent dépose ses avis, suive des fournisseurs ou mette des lignes dans ton panier Qogita ; aucune clé ne permet à un agent de commander, de payer, ni de connecter ou déconnecter ton compte Qogita) :
 
 - **macOS / Linux** : ajoute `export ELEVATE_SELLER_API_KEY="<ta clé API>"` à ton profil shell (`~/.zshrc`, `~/.bashrc`…), puis ouvre un nouveau terminal.
 - **Windows** : `setx ELEVATE_SELLER_API_KEY "<ta clé API>"`, puis ouvre un nouveau terminal.
