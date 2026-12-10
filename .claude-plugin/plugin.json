@@ -1,7 +1,7 @@
 {
   "name": "elevate-seller",
-  "version": "1.1.1",
-  "description": "Analyse Amazon products for sourcing with the seller's Elevate Seller grid, then record the opinion in the application. Includes the product analysis skill and the Elevate Seller MCP server.",
+  "version": "1.2.0",
+  "description": "Analyse Amazon products with the seller's Elevate Seller grid and source them on Qogita: read offers, follow suppliers and fill the seller's Qogita cart. Includes the product analysis skill, the Qogita sourcing skill and the Elevate Seller MCP server.",
   "author": {
     "name": "DoveAIA",
     "url": "https://elevateseller.com"
@@ -12,7 +12,7 @@
     "api_key": {
       "type": "string",
       "title": "Elevate Seller API key",
-      "description": "An API key of your organisation, created in Elevate Seller under Settings › API keys. A read-write key is needed to record opinions.",
+      "description": "An API key of your organisation, created in Elevate Seller under Settings › API keys. A read-write key is needed to record opinions, to follow suppliers and to put lines in the Qogita cart.",
       "sensitive": true,
       "required": true
     }
