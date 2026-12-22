@@ -35,6 +35,7 @@ Reading tools. Any API key.
 - `get_qogita_cart_send`: the outcome of a cart send, by its `send_ref`.
 - `list_qogita_orders` and `get_qogita_order`: the seller's orders, then one order.
 - `get_business_rules`: the seller's own rules.
+- `list_sellable_brands`: the brands the seller's Amazon account can sell, page by page.
 
 Writing tools. A read-write API key.
 
@@ -59,6 +60,8 @@ Every tool of this skill is free: none uses an analysis of the monthly quota. Ev
    - `no_offers` and `failed` are final: tell the seller.
 4. Read the catalogue with `list_supplier_catalog`.
    - Read the seller's rules with `get_business_rules`. When they ask for offers with a supplier invoice only, pass `with_invoice_only` true.
+   - When the seller wants only brands they can sell on Amazon, read `list_sellable_brands`, then pass one of these names as `brand`. Read the next `page` while `has_more` is true.
+   - The list sums up the products verified so far. It does not prove that a given product may be sold, and a missing brand is not a forbidden brand. Before a purchase, check the product with `check_product_eligibility`.
 5. To prepare a basket, call `suggest_supplier_basket`.
    - Pass the supplier's minimum order as `target_amount`, and in `selected` the lines the seller already chose.
    - Present the proposal. The seller chooses. The suggestion puts nothing in the cart.

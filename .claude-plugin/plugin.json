@@ -1,6 +1,6 @@
 {
   "name": "elevate-seller",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Analyse Amazon products with the seller's Elevate Seller grid and source them on Qogita: read offers, follow suppliers and fill the seller's Qogita cart. Includes the product analysis skill, the Qogita sourcing skill and the Elevate Seller MCP server.",
   "author": {
     "name": "DoveAIA",

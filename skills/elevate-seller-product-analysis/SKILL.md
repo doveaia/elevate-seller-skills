@@ -1,6 +1,6 @@
 ---
 name: elevate-seller-product-analysis
-description: Analyse an Amazon product for a seller with the Elevate Seller MCP tools - read the seller's twelve-criterion grid, read the product's data, judge each criterion, decide, and record the opinion in the application. Use when asked to analyse, judge or screen products by ASIN or EAN for sourcing.
+description: Analyse an Amazon product for a seller with the Elevate Seller MCP tools - read the seller's twelve-criterion grid, read the product's data, judge each criterion, decide, and record the opinion in the application. Use when asked to analyse, judge or screen products by ASIN or EAN for sourcing, or which brands the seller's Amazon account can sell.
 ---
 
 # Elevate Seller product analysis
@@ -12,6 +12,7 @@ This skill lets you analyse a product the way Elevate Seller does, with the sell
 - The seller asks you to analyse, judge, screen or compare products for sourcing.
 - The seller gives products by ASIN or by EAN/UPC barcode.
 - The seller asks what you already concluded on a product, or what they answered to your opinions.
+- The seller asks which brands they can sell on Amazon.
 
 ## When not to use
 
@@ -26,6 +27,7 @@ This skill lets you analyse a product the way Elevate Seller does, with the sell
 - `get_product_opinions`: the opinions recorded for one product and the seller's answers to them. Free.
 - `list_product_opinions`: the displayed opinions of the organization, page by page. Free.
 - `check_product_eligibility`: whether the seller's Amazon account may sell the product. Free. Use it only when the eligibility is missing from the product's data.
+- `list_sellable_brands`: the brands the seller's Amazon account can sell, page by page, followed or not. Free.
 
 Every tool call also counts against the rate limit of the API key.
 
@@ -64,6 +66,16 @@ Every tool call also counts against the rate limit of the API key.
    - `relevant` false with a `comment` says what the seller disagrees with.
    - `list_product_opinions` shows which products are already analysed.
    - `rules_changed` true means the grid or the business rules changed since that opinion: analyse the product again.
+
+## Brands the seller can sell
+
+Read `list_sellable_brands` when the seller asks which brands they can sell, or wants to search among those brands only.
+
+- `status` `unlocked`: no product verified so far is left to unlock. `status` `partial`: some products are eligible, others are still to unlock. Pass `status` to keep one of the two.
+- While `has_more` is true, read the next `page`. Never present one page as the whole list: `total` gives the number of brands.
+- `eligible_products`, `restricted_products` and `to_verify_products` count the products the application watches, not the whole range of the brand. `marketplaces` gives the detail per marketplace.
+- The list sums up verified products. It is not an official approval of the brand by Amazon: never conclude from it that a given product may be sold. The eligibility of the product decides.
+- A brand missing from the list is not a forbidden brand: the application may have verified none of its products yet.
 
 ## Refusals
 
