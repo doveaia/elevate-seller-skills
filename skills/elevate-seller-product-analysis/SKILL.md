@@ -72,6 +72,7 @@ Every tool call also counts against the rate limit of the API key.
 Read `list_sellable_brands` when the seller asks which brands they can sell, or wants to search among those brands only.
 
 - `status` `unlocked`: no product verified so far is left to unlock. `status` `partial`: some products are eligible, others are still to unlock. Pass `status` to keep one of the two.
+- `categories` gives the Amazon categories of the brand's products, the main one first. When the seller asks for the brands of one category, pass `category` with a name of `available_categories`, or a part of it. An empty `categories` means the category is not known yet: say so, never guess it.
 - While `has_more` is true, read the next `page`. Never present one page as the whole list: `total` gives the number of brands.
 - `eligible_products`, `restricted_products` and `to_verify_products` count the products the application watches, not the whole range of the brand. `marketplaces` gives the detail per marketplace.
 - The list sums up verified products. It is not an official approval of the brand by Amazon: never conclude from it that a given product may be sold. The eligibility of the product decides.
